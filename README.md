@@ -17,8 +17,8 @@ You'll fill in the "What it does" column in Part 1.
 |---|---|
 | `index.html` | Sets up the page, contains the title, dropdowns, and where the cards will go |
 | `styles.css` | Makes the design of the page |
-| `app.js` | the data ie the list of places and its info |
-| `data.js` |  |
+| `app.js` | Turns the list of places into cards and uses the dropdown to choose which cards to show. |
+| `data.js` | Holds the list of places and the details for each one, like its neighborhood and cost. |
 | `README.md` | This file! Your mission instructions |
 | `AGENTS.md` | Instructions for Codex on how to work with you |
 
