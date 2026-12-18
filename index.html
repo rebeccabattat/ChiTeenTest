@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Teen Guide</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏙️</text></svg>">
+
+  <!-- This line connects the page to its styles (colors, fonts, layout). -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <p class="stars">✶ ✶ ✶ ✶</p>
+    <h1>Chi Teen Guide</h1>
+    <p class="tagline">Free and cheap things to do in Chicago</p>
+  </header>
+
+  <main>
+    <!-- A dropdown menu. app.js fills in the categories. -->
+    <div class="controls">
+      <label for="category-filter">Show me:</label>
+      <select id="category-filter">
+        <option value="All">All</option>
+      </select>
+      <p id="result-count" class="result-count"></p>
+    </div>
+
+    <!-- An empty box. app.js fills it with one card per place. -->
+    <section id="cards-list" class="card-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built at the KWK x CPS Build for Chicago challenge</p>
+  </footer>
+
+  <!-- These lines load the JavaScript files, in this order. -->
+  <script src="apps.js"></script>
+  <script src="data.js"></script>
+</body>
+</html>
