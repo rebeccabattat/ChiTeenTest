@@ -63,7 +63,7 @@ categoryFilter.addEventListener("change", function () {
   if (chosen === "All") {
     renderCards(places);
   } else {
-    const matches = places.filtr(function (place) {
+    const matches = places.filter(function (place) {
       return place.category === chosen;
     });
     renderCards(matches);
