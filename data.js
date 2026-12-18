@@ -72,5 +72,26 @@ const places = [
     category: "Hangout & Study",
     cost: "Free",
     description: "Climbing walls, mini golf, and an ice-skating ribbon in winter. Some activities cost extra."
+  },
+  {
+    name: "Promontory Point",
+    neighborhood: "Hyde Park",
+    category: "Outdoors",
+    cost: "Free",
+    description: "Bring a picnic and watch the waves roll in with the Chicago skyline across the water."
+  },
+  {
+    name: "Poetry Foundation",
+    neighborhood: "River North",
+    category: "Art & Culture",
+    cost: "Free",
+    description: "Browse the poetry library or explore an exhibit in the gallery."
+  },
+  {
+    name: "Chinatown Branch Library",
+    neighborhood: "Chinatown",
+    category: "Hangout & Study",
+    cost: "Free",
+    description: "Find a book, study with friends, or take a reading break in the library."
   }
 ];
