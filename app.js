@@ -3,7 +3,7 @@
 
 // ---------- 1. Find the parts of the page we need ----------
 // Each one is looked up by its id="..." in index.html.
-const cardList = document.getElementById("card-list");
+const cardList = document.getElementById("cards-list");
 const categoryFilter = document.getElementById("category-filter");
 const resultCount = document.getElementById("result-count");
 
