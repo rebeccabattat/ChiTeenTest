@@ -6,6 +6,7 @@
 const cardList = document.getElementById("cards-list");
 const categoryFilter = document.getElementById("category-filter");
 const neighborhoodFilter = document.getElementById("neighborhood-filter");
+const sortOrder = document.getElementById("sort-order");
 const resultCount = document.getElementById("result-count");
 
 const favoritesKey = "chi-teen-guide-favorites";
@@ -98,8 +99,8 @@ function addFilterOptions(dropdown, values) {
   }
 }
 
-// ---------- 5. When either dropdown changes, filter the cards ----------
-function renderFilteredCards() {
+// ---------- 5. Filter and sort the cards when a dropdown changes ----------
+function updateCards() {
   const category = categoryFilter.value;
   const neighborhood = neighborhoodFilter.value;
   const matches = places.filter(function (place) {
@@ -107,13 +108,26 @@ function renderFilteredCards() {
     const matchesNeighborhood = neighborhood === "All" || getNeighborhoods(place).includes(neighborhood);
     return matchesCategory && matchesNeighborhood;
   });
+
+  // Sort the filtered copy so the original order in data.js is always available.
+  if (sortOrder.value === "name") {
+    matches.sort((first, second) => first.name.localeCompare(second.name, "en"));
+  } else if (sortOrder.value === "free") {
+    matches.sort(function (first, second) {
+      const firstFree = Number(first.cost === "Free");
+      const secondFree = Number(second.cost === "Free");
+      return secondFree - firstFree;
+    });
+  }
+
   renderCards(matches);
 }
 
-categoryFilter.addEventListener("change", renderFilteredCards);
-neighborhoodFilter.addEventListener("change", renderFilteredCards);
+categoryFilter.addEventListener("change", updateCards);
+neighborhoodFilter.addEventListener("change", updateCards);
+sortOrder.addEventListener("change", updateCards);
 
 // ---------- 6. Start the app! ----------
 addFilterOptions(categoryFilter, places.map(place => place.category));
 addFilterOptions(neighborhoodFilter, places.flatMap(getNeighborhoods).sort());
-renderFilteredCards();
+updateCards();
