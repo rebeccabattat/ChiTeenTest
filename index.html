@@ -18,13 +18,21 @@
   </header>
 
   <main>
-    <!-- A dropdown menu. app.js fills in the categories. -->
+    <!-- app.js fills the dropdowns with categories and neighborhoods. -->
     <div class="controls">
-      <label for="category-filter">Show me:</label>
-      <select id="category-filter">
-        <option value="All">All</option>
-      </select>
-      <p id="result-count" class="result-count"></p>
+      <div class="filter-control">
+        <label for="category-filter">Show me:</label>
+        <select id="category-filter">
+          <option value="All">All</option>
+        </select>
+      </div>
+      <div class="filter-control">
+        <label for="neighborhood-filter">Neighborhood:</label>
+        <select id="neighborhood-filter">
+          <option value="All">All neighborhoods</option>
+        </select>
+      </div>
+      <p id="result-count" class="result-count" role="status"></p>
     </div>
 
     <!-- An empty box. app.js fills it with one card per place. -->

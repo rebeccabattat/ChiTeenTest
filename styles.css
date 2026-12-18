@@ -64,6 +64,13 @@ main {
   margin-bottom: 1.5rem;
 }
 
+.filter-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .controls label {
   font-weight: 600;
 }

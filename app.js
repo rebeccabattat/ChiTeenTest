@@ -5,6 +5,7 @@
 // Each one is looked up by its id="..." in index.html.
 const cardList = document.getElementById("cards-list");
 const categoryFilter = document.getElementById("category-filter");
+const neighborhoodFilter = document.getElementById("neighborhood-filter");
 const resultCount = document.getElementById("result-count");
 
 // ---------- 2. Build one card ----------
@@ -38,39 +39,38 @@ function renderCards(placesToShow) {
   resultCount.textContent = `Showing ${placesToShow.length} places`;
 }
 
-// ---------- 4. Fill the dropdown with categories ----------
-// Looks through every place and adds each category to the menu once.
-function buildCategoryOptions(allPlaces) {
-  const categories = [];
+// ---------- 4. Fill the dropdowns ----------
+// Some places, like The 606 Trail, are listed in more than one neighborhood.
+function getNeighborhoods(place) {
+  return place.neighborhood.split(" / ");
+}
 
-  for (const place of allPlaces) {
-    if (!categories.includes(place.category)) {
-      categories.push(place.category);
-    }
-  }
-
-  for (const category of categories) {
+// A Set keeps each option only once.
+function addFilterOptions(dropdown, values) {
+  for (const value of new Set(values)) {
     const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categoryFilter.appendChild(option);
+    option.value = value;
+    option.textContent = value;
+    dropdown.appendChild(option);
   }
 }
 
-// ---------- 5. When the dropdown changes, filter the cards ----------
-categoryFilter.addEventListener("change", function () {
-  const chosen = categoryFilter.value;
+// ---------- 5. When either dropdown changes, filter the cards ----------
+function renderFilteredCards() {
+  const category = categoryFilter.value;
+  const neighborhood = neighborhoodFilter.value;
+  const matches = places.filter(function (place) {
+    const matchesCategory = category === "All" || place.category === category;
+    const matchesNeighborhood = neighborhood === "All" || getNeighborhoods(place).includes(neighborhood);
+    return matchesCategory && matchesNeighborhood;
+  });
+  renderCards(matches);
+}
 
-  if (chosen === "All") {
-    renderCards(places);
-  } else {
-    const matches = places.filter(function (place) {
-      return place.category === chosen;
-    });
-    renderCards(matches);
-  }
-});
+categoryFilter.addEventListener("change", renderFilteredCards);
+neighborhoodFilter.addEventListener("change", renderFilteredCards);
 
 // ---------- 6. Start the app! ----------
-buildCategoryOptions(places);
-renderCards(places);
+addFilterOptions(categoryFilter, places.map(place => place.category));
+addFilterOptions(neighborhoodFilter, places.flatMap(getNeighborhoods).sort());
+renderFilteredCards();
