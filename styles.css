@@ -130,6 +130,15 @@ select {
   color: var(--chi-red);
 }
 
+.free-badge {
+  align-self: flex-start;
+  background: var(--chi-light-blue);
+  color: var(--text);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
 .empty-message {
   color: var(--muted);
 }

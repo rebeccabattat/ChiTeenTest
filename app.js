@@ -10,13 +10,14 @@ const resultCount = document.getElementById("result-count");
 // ---------- 2. Build one card ----------
 // Takes ONE place and returns the HTML for its card.
 function createCard(place) {
+  const isFree = place.cost === "Free";
   return `
     <article class="card">
       <span class="tag">${place.category}</span>
       <h2>${place.name}</h2>
       <p class="neighborhood">📍 ${place.neighborhood}</p>
       <p>${place.description}</p>
-      <p class="cost">${place.cost}</p>
+      <p class="cost${isFree ? " free-badge" : ""}">${place.cost}</p>
     </article>
   `;
 }
