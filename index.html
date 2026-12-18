@@ -32,6 +32,14 @@
           <option value="All">All neighborhoods</option>
         </select>
       </div>
+      <div class="filter-control">
+        <label for="sort-order">Sort:</label>
+        <select id="sort-order">
+          <option value="original">Original order</option>
+          <option value="name">A–Z</option>
+          <option value="free">Free first</option>
+        </select>
+      </div>
       <p id="result-count" class="result-count" role="status"></p>
     </div>
 
@@ -45,6 +53,6 @@
 
   <!-- These lines load the JavaScript files, in this order. -->
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=sort-places"></script>
 </body>
 </html>
