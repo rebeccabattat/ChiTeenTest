@@ -8,6 +8,33 @@ const categoryFilter = document.getElementById("category-filter");
 const neighborhoodFilter = document.getElementById("neighborhood-filter");
 const sortOrder = document.getElementById("sort-order");
 const resultCount = document.getElementById("result-count");
+const themeToggle = document.getElementById("theme-toggle");
+
+const themeKey = "chi-teen-guide-theme";
+
+function loadDarkMode() {
+  try {
+    return localStorage.getItem(themeKey) === "dark";
+  } catch {
+    return false;
+  }
+}
+
+function setDarkMode(isDark) {
+  document.documentElement.classList.toggle("dark-mode", isDark);
+  themeToggle.setAttribute("aria-pressed", isDark);
+}
+
+themeToggle.addEventListener("click", function () {
+  const isDark = !document.documentElement.classList.contains("dark-mode");
+  setDarkMode(isDark);
+
+  try {
+    localStorage.setItem(themeKey, isDark ? "dark" : "light");
+  } catch {
+    // The toggle still works on this page if the browser blocks storage.
+  }
+});
 
 const favoritesKey = "chi-teen-guide-favorites";
 const favoritePlaces = loadFavorites();
@@ -128,6 +155,7 @@ neighborhoodFilter.addEventListener("change", updateCards);
 sortOrder.addEventListener("change", updateCards);
 
 // ---------- 6. Start the app! ----------
+setDarkMode(loadDarkMode());
 addFilterOptions(categoryFilter, places.map(place => place.category));
 addFilterOptions(neighborhoodFilter, places.flatMap(getNeighborhoods).sort());
 updateCards();
