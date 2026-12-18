@@ -8,6 +8,18 @@
   --text: #1f2933;
   --muted: #5f6b76;
   --card-bg: #ffffff;
+  --tag-text: #ffffff;
+}
+
+:root.dark-mode {
+  color-scheme: dark;
+  --chi-blue: #78ccea;
+  --chi-light-blue: #121923;
+  --chi-red: #ff8295;
+  --text: #f1f5f9;
+  --muted: #b7c4d3;
+  --card-bg: #202d3d;
+  --tag-text: #121923;
 }
 
 * {
@@ -24,7 +36,7 @@ body {
 /* ---------- Header ---------- */
 
 .site-header {
-  background: white;
+  background: var(--card-bg);
   text-align: center;
   padding: 2rem 1rem 1.5rem;
   border-top: 12px solid var(--chi-blue);
@@ -46,6 +58,22 @@ h1 {
 .tagline {
   margin: 0;
   color: var(--muted);
+}
+
+.theme-toggle {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--chi-blue);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle[aria-pressed="true"] {
+  background: var(--chi-light-blue);
 }
 
 /* ---------- Filter controls ---------- */
@@ -80,7 +108,8 @@ select {
   padding: 0.4rem 0.6rem;
   border-radius: 8px;
   border: 2px solid var(--chi-blue);
-  background: white;
+  background: var(--card-bg);
+  color: var(--text);
 }
 
 .result-count {
@@ -144,7 +173,7 @@ select {
 .tag {
   align-self: flex-start;
   background: var(--chi-blue);
-  color: white;
+  color: var(--tag-text);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;

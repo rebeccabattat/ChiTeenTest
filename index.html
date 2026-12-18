@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏙️</text></svg>">
 
   <!-- This line connects the page to its styles (colors, fonts, layout). -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=dark-mode">
 </head>
 <body>
 
@@ -15,6 +15,7 @@
     <p class="stars">✶ ✶ ✶ ✶</p>
     <h1>Chi Teen Guide</h1>
     <p class="tagline">Free and cheap things to do in Chicago</p>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
   </header>
 
   <main>
@@ -53,6 +54,6 @@
 
   <!-- These lines load the JavaScript files, in this order. -->
   <script src="data.js"></script>
-  <script src="app.js?v=sort-places"></script>
+  <script src="app.js?v=dark-mode"></script>
 </body>
 </html>
