@@ -15,10 +15,10 @@ You'll fill in the "What it does" column in Part 1.
 
 | File | What it does |
 |---|---|
-| `index.html` | |
-| `styles.css` | |
-| `app.js` | |
-| `data.js` | |
+| `index.html` | Sets up the page, contains the title, dropdowns, and where the cards will go |
+| `styles.css` | Makes the design of the page |
+| `app.js` | the data ie the list of places and its info |
+| `data.js` |  |
 | `README.md` | This file! Your mission instructions |
 | `AGENTS.md` | Instructions for Codex on how to work with you |
 
