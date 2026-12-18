@@ -8,13 +8,49 @@ const categoryFilter = document.getElementById("category-filter");
 const neighborhoodFilter = document.getElementById("neighborhood-filter");
 const resultCount = document.getElementById("result-count");
 
+const favoritesKey = "chi-teen-guide-favorites";
+const favoritePlaces = loadFavorites();
+
+// The browser saves favorite place names between visits.
+function loadFavorites() {
+  try {
+    const savedNames = JSON.parse(localStorage.getItem(favoritesKey));
+    return new Set(Array.isArray(savedNames) ? savedNames : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function toggleFavorite(placeName) {
+  if (favoritePlaces.has(placeName)) {
+    favoritePlaces.delete(placeName);
+  } else {
+    favoritePlaces.add(placeName);
+  }
+
+  try {
+    localStorage.setItem(favoritesKey, JSON.stringify([...favoritePlaces]));
+  } catch {
+    // Favorites still work on this page if the browser blocks storage.
+  }
+}
+
+function updateFavoriteButton(button, placeName) {
+  const isFavorite = favoritePlaces.has(placeName);
+  button.textContent = isFavorite ? "❤️" : "♡";
+  button.setAttribute("aria-pressed", isFavorite);
+}
+
 // ---------- 2. Build one card ----------
 // Takes ONE place and returns the HTML for its card.
 function createCard(place) {
   const isFree = place.cost === "Free";
   return `
     <article class="card">
-      <span class="tag">${place.category}</span>
+      <div class="card-top">
+        <span class="tag">${place.category}</span>
+        <button class="favorite-button" type="button"></button>
+      </div>
       <h2>${place.name}</h2>
       <p class="neighborhood">📍 ${place.neighborhood}</p>
       <p>${place.description}</p>
@@ -33,7 +69,14 @@ function renderCards(placesToShow) {
   }
 
   for (const place of placesToShow) {
-    cardList.innerHTML += createCard(place);
+    cardList.insertAdjacentHTML("beforeend", createCard(place));
+    const button = cardList.lastElementChild.querySelector(".favorite-button");
+    button.setAttribute("aria-label", `Favorite ${place.name}`);
+    updateFavoriteButton(button, place.name);
+    button.addEventListener("click", function () {
+      toggleFavorite(place.name);
+      updateFavoriteButton(button, place.name);
+    });
   }
 
   resultCount.textContent = `Showing ${placesToShow.length} places`;
