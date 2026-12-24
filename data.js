@@ -93,5 +93,12 @@ const places = [
     category: "Hangout & Study",
     cost: "Free",
     description: "Find a book, study with friends, or take a reading break in the library."
+  },
+  {
+    name: "Chicago Riverwalk",
+    neighborhood: "The Loop",
+    category: "Outdoors",
+    cost: "Free",
+    description: "Walk along the river, watch boats pass under the bridges, and take in the downtown skyline."
   }
 ];
