@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏙️</text></svg>">
 
   <!-- This line connects the page to its styles (colors, fonts, layout). -->
-  <link rel="stylesheet" href="styles.css?v=dark-mode">
+  <link rel="stylesheet" href="styles.css?v=place-search">
 </head>
 <body>
 
@@ -21,6 +21,10 @@
   <main>
     <!-- app.js fills the dropdowns with categories and neighborhoods. -->
     <div class="controls">
+      <div class="filter-control">
+        <label for="place-search">Search by name:</label>
+        <input id="place-search" type="search" autocomplete="off">
+      </div>
       <div class="filter-control">
         <label for="category-filter">Show me:</label>
         <select id="category-filter">
@@ -54,6 +58,6 @@
 
   <!-- These lines load the JavaScript files, in this order. -->
   <script src="data.js"></script>
-  <script src="app.js?v=dark-mode"></script>
+  <script src="app.js?v=place-search"></script>
 </body>
 </html>

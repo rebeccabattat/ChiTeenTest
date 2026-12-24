@@ -103,13 +103,19 @@ main {
   font-weight: 600;
 }
 
-select {
+select,
+#place-search {
   font-size: 1rem;
   padding: 0.4rem 0.6rem;
   border-radius: 8px;
   border: 2px solid var(--chi-blue);
   background: var(--card-bg);
   color: var(--text);
+}
+
+#place-search {
+  width: 12rem;
+  max-width: 100%;
 }
 
 .result-count {
