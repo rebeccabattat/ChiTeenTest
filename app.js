@@ -4,6 +4,7 @@
 // ---------- 1. Find the parts of the page we need ----------
 // Each one is looked up by its id="..." in index.html.
 const cardList = document.getElementById("cards-list");
+const placeSearch = document.getElementById("place-search");
 const categoryFilter = document.getElementById("category-filter");
 const neighborhoodFilter = document.getElementById("neighborhood-filter");
 const sortOrder = document.getElementById("sort-order");
@@ -126,14 +127,16 @@ function addFilterOptions(dropdown, values) {
   }
 }
 
-// ---------- 5. Filter and sort the cards when a dropdown changes ----------
+// ---------- 5. Filter and sort the cards when a control changes ----------
 function updateCards() {
+  const query = placeSearch.value.trim().toLowerCase();
   const category = categoryFilter.value;
   const neighborhood = neighborhoodFilter.value;
   const matches = places.filter(function (place) {
+    const matchesName = place.name.toLowerCase().includes(query);
     const matchesCategory = category === "All" || place.category === category;
     const matchesNeighborhood = neighborhood === "All" || getNeighborhoods(place).includes(neighborhood);
-    return matchesCategory && matchesNeighborhood;
+    return matchesName && matchesCategory && matchesNeighborhood;
   });
 
   // Sort the filtered copy so the original order in data.js is always available.
@@ -150,6 +153,7 @@ function updateCards() {
   renderCards(matches);
 }
 
+placeSearch.addEventListener("input", updateCards);
 categoryFilter.addEventListener("change", updateCards);
 neighborhoodFilter.addEventListener("change", updateCards);
 sortOrder.addEventListener("change", updateCards);
